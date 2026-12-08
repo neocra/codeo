@@ -10,6 +10,10 @@ _Updated: 2026-11-15_
   cannot be read (no GitHub remote, `gh` missing or logged out) reports its own error without failing the others. Each
   issue says which task was created from it (same `#<number>` ticket key on the same repository). Demo repositories
   have fictional issues (`demo/issues.ts`); `gh` is never called in demo mode.
+- Runtime PATH: a desktop app started from Finder/Dock inherits launchd's minimal PATH, so a Homebrew `gh` was reported
+  as "not installed". On startup the runtime completes its PATH with the user's login shell PATH (`$SHELL -ilc`, 5 s
+  timeout) plus `/opt/homebrew/bin`, `/usr/local/bin`, `~/.local/bin` (`env/user-path.ts`). `gh` and the agents
+  inherit it.
 - Desktop: the Tickets screen lists the issues per repository (labels, author, "Ouvrir sur GitHub") with "Créer la
   tâche", which opens the new-task dialog on that issue (title, `#<number>` key, body + issue link as the objective,
   its repository); once created, the row offers "Voir la tâche". The dialog's source has a real "Issue GitHub" choice
