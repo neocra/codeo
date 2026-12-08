@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createLogger } from '@codeo/shared-utils';
+import { ensureUserPath } from './env/user-path';
 import { createRuntime } from './runtime';
 import { startServer } from './server/ws-server';
 import { RUNTIME_VERSION } from './version';
@@ -17,6 +18,8 @@ async function main() {
   const dataDir = process.env['CODEO_DATA_DIR'] ?? path.join(os.homedir(), '.codeo');
   mkdirSync(dataDir, { recursive: true });
   const logger = createLogger({ scope: 'runtime' });
+  /* Before anything is spawned: `gh` and the agents must see the user's PATH, not launchd's minimal one. */
+  await ensureUserPath();
   const token = process.env['CODEO_RUNTIME_TOKEN'] ?? randomBytes(32).toString('hex');
   const port = Number(process.env['CODEO_RUNTIME_PORT'] ?? 0);
   const host = process.env['CODEO_RUNTIME_HOST'] ?? '127.0.0.1';
