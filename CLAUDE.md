@@ -17,6 +17,9 @@ environment, mobile (Expo) is a remote control, the Runtime (Node) executes, the
 ## Rules
 - Design: only tokens from `@codeo/ui-tokens` (`--mint`, `--bg-200`, `--space-4`…). Never introduce another design system. See `docs/design/`.
 - All user-facing strings go through `@codeo/i18n` (keys in `fr.ts` and `en.ts`).
+- Documentation is written in English: every Markdown file in the repo (`README.md`, `docs/`, `todo.md`,
+  `docs/development/progress.md`, skills), code comments and commit messages. French appears only when quoting
+  the app's actual UI strings.
 - Internal packages export TypeScript source (`main: ./src/index.ts`); relative imports have no extension.
 - Validate at trust boundaries with zod (IPC, WebSocket, provider output). No `any`.
 - Never run git/agents in the renderer. Never build shell strings: `execFile` with argument arrays.
