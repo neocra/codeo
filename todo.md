@@ -14,6 +14,7 @@ placeholders encore visibles dans l'app. Une étape = une case ; on coche quand 
 - [ ] Nettoyer automatiquement le worktree d'une session autonome terminée
 - [ ] Sauvegarder les commentaires de review en brouillon (aujourd'hui perdus si on quitte l'écran)
 - [ ] Poster les commentaires de review sur la PR GitHub
+- [ ] Afficher les messages des agents en markdown rendu (titres, listes, code, tableaux) au lieu du texte brut, desktop et mobile, avec des liens cliquables qui ouvrent leur cible (navigateur, fichier, PR)
 
 ## 3. Améliorations — tickets et pull requests
 - [ ] Tickets : dépasser la limite de 50 issues ouvertes par repo (pagination)
